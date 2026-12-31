@@ -7,18 +7,15 @@
 
 <p align="center">
   <a href="#license"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-blue.svg"></a>
-  <img alt="Status" src="https://img.shields.io/badge/status-alpha-yellow.svg">
+  <img alt="Status" src="https://img.shields.io/badge/status-archived-lightgrey.svg">
   <img alt="Go" src="https://img.shields.io/badge/built%20with-Go-00ADD8.svg">
 </p>
 
 ---
 
-> 🚧 **Alpha.** The `service` vertical (deploy, scale, rollback, status, logs, events) and
-> the interactive TUI work today on AWS ECS. Registry, databases and more capabilities are
-> on the [roadmap](docs/superpowers/plans/2026-06-15-roadmap.md).
+> 📦 **Archived.** Steer is no longer maintained: there will be no new features, fixes or
+> security updates. The code stays here as a reference under the MIT license.
 > Design: [`docs/design.md`](docs/design.md).
->
-> 📖 **Documentation:** <https://juanmaav92.github.io/steer/docs>
 
 ## What is Steer?
 
@@ -37,44 +34,30 @@ binary** with two faces over one shared core:
   `steer --context stg service deploy -s my-svc -t v1.2.3 -y`.
   First-class for the lead and for pipelines.
 
-## Install & update
+## Install
 
-### macOS — Homebrew (recommended)
-
-```bash
-# install
-brew install juanMaAV92/tap/steer
-
-# update
-brew update && brew upgrade steer
-```
-
-No Gatekeeper prompts: the cask clears the quarantine flag on install.
-
-### Linux (and any OS with Go installed)
+### Any OS with Go installed
 
 ```bash
-# install AND update — same command, always fetches the latest release
 go install github.com/juanMaAV92/steer/cmd/steer@latest
 ```
 
 Without Go: download `steer_*_linux_{amd64,arm64}.tar.gz` from the
 [latest release](https://github.com/juanMaAV92/steer/releases/latest) and place `steer`
-in your `PATH`. To update, download the new release and replace the binary.
+in your `PATH`.
 
 ### Windows
 
 Download `steer_*_windows_amd64.zip` from the
 [latest release](https://github.com/juanMaAV92/steer/releases/latest), unzip and add
-`steer.exe` to your `PATH`. To update, download the new zip and replace `steer.exe`.
+`steer.exe` to your `PATH`.
 
 Use **Windows Terminal** — the TUI (mouse included) degrades in the legacy `cmd.exe` console.
 
 ### Notes
 
-- Check your version anytime with `steer --version`; new versions are announced on the
-  [releases page](https://github.com/juanMaAV92/steer/releases) with an automatic changelog.
-- **macOS direct download** (releases page, not brew): binaries are not notarized; clear
+- Check your version with `steer --version`.
+- **macOS direct download** (releases page): binaries are not notarized; clear
   the quarantine flag once with `xattr -d com.apple.quarantine ./steer`.
 
 ## Who is it for?
@@ -148,10 +131,10 @@ AWS service, so the same command keeps working when other clouds are added.
 2. ✅ **`service`** — deploy / scale / rollback / resize / status with preview and watch
 3. ✅ TUI dashboard — mouse-driven, multi-context, live rollouts
 4. ✅ **`image`** (ECR) — repos & tags in TUI and CLI, deploy tag-picker, registry-validated deploys, stuck-rollout detection
-5. ✅ Distribution — Homebrew tap (macOS), 5-platform releases
+5. ✅ Distribution — 5-platform releases
 6. ✅ Onboarding wizard — interactive `config init`, plus `config add/remove/list`
 7. ✅ `service logs/events` — CLI (`logs -s [-f] [-n]`, `events -s`) and live TUI tabs
-8. `db`, `promote`, `⌘k` palette, minor capabilities
+8. Not built: `db`, `promote`, `⌘k` palette, minor capabilities
 
 See [`docs/superpowers/plans/2026-06-15-roadmap.md`](docs/superpowers/plans/2026-06-15-roadmap.md).
 
